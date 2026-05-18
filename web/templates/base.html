@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Local AI Math/Bio Agent{% endblock %}</title>
+  <link rel="stylesheet" href="/static/styles.css?v={{ static_version }}" />
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({ startOnLoad: false, theme: 'default' });
+    marked.setOptions({ breaks: true, gfm: true });
+  </script>
+</head>
+<body>
+  {% block body %}{% endblock %}
+</body>
+</html>

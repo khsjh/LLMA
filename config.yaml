@@ -1,0 +1,67 @@
+runtime:
+  backend: ollama
+  ollama_base_url: http://localhost:11434
+  llm_endpoint: http://localhost:11434/api/chat
+  embedding_endpoint: http://localhost:11434/api/embed
+  request_timeout_seconds: 1200
+  chat_timeout_seconds: 1200
+  embedding_timeout_seconds: 1200
+  vision_timeout_seconds: 1200
+  allow_cloud_offload: false
+  disable_ollama_cloud: true
+  ollama_no_cloud_env: "1"
+
+models:
+  llm: qwen3.5:9b
+  embedding: nomic-embed-text
+  vision: qwen3.5:4b
+
+answer:
+  language: ko
+  temperature: 0.2
+  num_ctx: 8192
+  num_predict: 6000
+  long_num_predict: 10000
+  extra_long_num_predict: 14000
+  show_thinking: false
+
+bio_interpretation:
+  deg:
+    default_padj_threshold: 0.05
+    default_pvalue_threshold: null
+    default_abs_log2fc_threshold: 1.0
+    default_direction: both
+    top_n: 30
+  marker_sets_path: ./domains/bio_experiment/marker_sets.yaml
+
+rag:
+  persist_directory: ./vector_store/chroma
+  chunk_size: 1500
+  chunk_overlap: 150
+  top_k: 5
+  collections:
+    ml_math: ml_math_docs
+    biology: biology_docs
+    drug_discovery: drug_discovery_docs
+    omics: omics_docs
+    experiment_methods: experiment_methods_docs
+    internal: internal_docs
+  doc_dirs:
+    ml_math: ./data/docs/ml_math
+    biology: ./data/docs/biology
+    drug_discovery: ./data/docs/drug_discovery
+    omics: ./data/docs/omics
+    experiment_methods: ./data/docs/experiment_methods
+    internal: ./data/docs/internal
+
+outputs:
+  figure_dir: ./outputs
+
+uploads:
+  user_input_dir: ./data/user_inputs
+  web_upload_dir: ./data/web_uploads
+
+web:
+  database_path: ./data/web_app.sqlite3
+  max_upload_mb: 50
+  max_concurrent_generations: 1

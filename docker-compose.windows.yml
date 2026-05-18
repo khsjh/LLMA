@@ -1,0 +1,48 @@
+services:
+  agent:
+    image: local_ai_math_bio_agent:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    # Windows Docker Desktop does not support network_mode: host.
+    # host.docker.internal resolves to the Windows host from inside the container.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_REQUEST_TIMEOUT_SECONDS: "1200"
+      OLLAMA_CHAT_TIMEOUT_SECONDS: "1200"
+      OLLAMA_EMBEDDING_TIMEOUT_SECONDS: "1200"
+      OLLAMA_VISION_TIMEOUT_SECONDS: "1200"
+      WEB_SESSION_SECRET: "${WEB_SESSION_SECRET:-change-this-secret-before-real-deployment}"
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - .:/app
+    working_dir: /app
+    stdin_open: true
+    tty: true
+    command: python main.py chat
+
+  web:
+    image: local_ai_math_bio_agent:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8000:8000"
+    environment:
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_REQUEST_TIMEOUT_SECONDS: "1200"
+      OLLAMA_CHAT_TIMEOUT_SECONDS: "1200"
+      OLLAMA_EMBEDDING_TIMEOUT_SECONDS: "1200"
+      OLLAMA_VISION_TIMEOUT_SECONDS: "1200"
+      WEB_SESSION_SECRET: "${WEB_SESSION_SECRET:-change-this-secret-before-real-deployment}"
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: uvicorn web.app:app --host 0.0.0.0 --port 8000 --workers 1

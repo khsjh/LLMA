@@ -1,0 +1,44 @@
+services:
+  agent:
+    image: local_ai_math_bio_agent:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    network_mode: host
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    working_dir: /app
+    environment:
+      OLLAMA_BASE_URL: http://127.0.0.1:11434
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_REQUEST_TIMEOUT_SECONDS: "1200"
+      OLLAMA_CHAT_TIMEOUT_SECONDS: "1200"
+      OLLAMA_EMBEDDING_TIMEOUT_SECONDS: "1200"
+      OLLAMA_VISION_TIMEOUT_SECONDS: "1200"
+      WEB_SESSION_SECRET: "${WEB_SESSION_SECRET:-change-this-secret-before-real-deployment}"
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - .:/app
+    stdin_open: true
+    tty: true
+    command: python main.py chat
+
+  web:
+    image: local_ai_math_bio_agent:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    network_mode: host
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    working_dir: /app
+    environment:
+      OLLAMA_BASE_URL: http://127.0.0.1:11434
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_REQUEST_TIMEOUT_SECONDS: "1200"
+      OLLAMA_CHAT_TIMEOUT_SECONDS: "1200"
+      OLLAMA_EMBEDDING_TIMEOUT_SECONDS: "1200"
+      OLLAMA_VISION_TIMEOUT_SECONDS: "1200"
+      WEB_SESSION_SECRET: "${WEB_SESSION_SECRET:-change-this-secret-before-real-deployment}"
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - .:/app
+    command: uvicorn web.app:app --host 0.0.0.0 --port 8000 --workers 1

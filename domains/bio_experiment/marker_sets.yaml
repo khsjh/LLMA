@@ -1,0 +1,72 @@
+fibrosis:
+  myofibroblast:
+    - ACTA2
+    - TAGLN
+    - MYL9
+    - COL1A1
+    - COL1A2
+    - COL3A1
+    - POSTN
+    - FN1
+    - CTGF
+    - SERPINE1
+  ecm_remodeling:
+    - COL1A1
+    - COL1A2
+    - COL3A1
+    - FN1
+    - POSTN
+    - MMP2
+    - MMP9
+    - LOX
+    - TIMP1
+    - TIMP2
+  tgfb_response:
+    - TGFB1
+    - TGFBR1
+    - TGFBR2
+    - SMAD2
+    - SMAD3
+    - SMAD7
+    - CTGF
+    - SERPINE1
+    - FN1
+    - COL1A1
+immune:
+  inflammatory_macrophage:
+    - IL1B
+    - TNF
+    - CXCL8
+    - CCL2
+    - CCL3
+    - CCL4
+    - NFKBIA
+    - PTGS2
+  monocyte_macrophage:
+    - LST1
+    - CD14
+    - FCGR3A
+    - CSF1R
+    - CD68
+    - ITGAM
+    - LYZ
+epithelial:
+  emt:
+    - VIM
+    - SNAI1
+    - SNAI2
+    - ZEB1
+    - ZEB2
+    - CDH2
+    - FN1
+    - EPCAM
+    - CDH1
+cell_death:
+  apoptosis:
+    - CASP3
+    - CASP7
+    - BAX
+    - BCL2
+    - BBC3
+    - PMAIP1
+    - PARP1

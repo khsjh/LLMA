@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block body %}
+<div class="auth-page">
+  <form class="auth-card" method="post" action="/register">
+    <h1>계정 생성</h1>
+    <p class="muted">계정명은 중복될 수 없습니다.</p>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <label>Username</label>
+    <input type="text" name="username" required autocomplete="username" />
+    <label>Password</label>
+    <input type="password" name="password" required autocomplete="new-password" />
+    <button type="submit">Create account</button>
+    <p class="muted">이미 계정이 있나요? <a href="/login">로그인</a></p>
+  </form>
+</div>
+{% endblock %}

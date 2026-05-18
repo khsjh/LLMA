@@ -1,0 +1,15 @@
+requests
+pyyaml
+pandas
+openpyxl
+matplotlib
+networkx
+chromadb
+pymupdf
+Pillow
+fastapi
+uvicorn[standard]
+python-multipart
+jinja2
+itsdangerous
+python-docx

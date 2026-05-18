@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block body %}
+<div class="auth-page">
+  <form class="auth-card" method="post" action="/login">
+    <h1>Local AI Math/Bio Agent</h1>
+    <p class="muted">계정으로 로그인하세요.</p>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <label>Username</label>
+    <input type="text" name="username" required autocomplete="username" />
+    <label>Password</label>
+    <input type="password" name="password" required autocomplete="current-password" />
+    <button type="submit">Login</button>
+    <p class="muted">계정이 없나요? <a href="/register">새 계정 만들기</a></p>
+  </form>
+</div>
+{% endblock %}
