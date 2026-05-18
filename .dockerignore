@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.git/
+.vector_store/
+vector_store/
+outputs/
+*.zip
